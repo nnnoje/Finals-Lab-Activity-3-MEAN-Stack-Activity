@@ -1,0 +1,99 @@
+<div class="page">
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="logo">
+      <svg width="32" height="36" viewBox="0 0 32 36" fill="none">
+        <path d="M16 2L4 9v18l12 7 12-7V9L16 2z" stroke="#111" stroke-width="1.5" fill="none"/>
+        <path d="M16 2v32M4 9l12 7 12-7" stroke="#111" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <a href="#" class="nav-link">Home</a>
+    <a href="#" class="nav-link">Collection</a>
+    <a href="#" class="nav-link">Lookbook</a>
+    <a href="#" class="nav-link">About Us</a>
+    <a href="#" class="nav-link">Support ↓</a>
+  </nav>
+
+  <div class="divider"></div>
+
+  <!-- STRIPE + BANNER -->
+  <div class="stripe"></div>
+  <div class="banner">
+    <span class="banner-text">BOOKS APPLICATION — YOUR PERSONAL COLLECTION</span>
+  </div>
+
+  <!-- DESCRIPTION -->
+  <div class="desc">
+    <p class="desc-text">Add, manage, and browse your personal library.</p>
+  </div>
+
+  <div class="thin-divider"></div>
+
+  <!-- FORM -->
+  <div class="form-section">
+    <div class="form-label">ADD TO COLLECTION</div>
+    <div class="form-box">
+      <div class="form-grid">
+        <input id="newBook"   class="book-input span-two" placeholder="Title *">
+        <input id="newAuthor" class="book-input"          placeholder="Author">
+        <input id="newYear"   class="book-input"          placeholder="Year">
+        <input id="newPrice"  class="book-input"          placeholder="Price">
+        <input id="newDesc"   class="book-input span-two" placeholder="Description">
+      </div>
+      <div class="form-actions">
+        <button class="add-btn" (click)="addBook()">+ ADD BOOK</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="thin-divider"></div>
+
+  <!-- BOOK LIST -->
+  <div class="list-section">
+    @for (book of books; track book.id) {
+      <div class="book-row">
+        <span class="book-num">{{ $index + 1 }}</span>
+        <div class="book-info">
+          <span class="book-title">{{ book.title }}</span>
+          <span class="book-author">{{ book.author }}</span>
+          <span class="book-year">{{ book.year }}</span>
+          <span class="book-desc">{{ book.description }}</span>
+        </div>
+        <div class="book-right">
+          <span class="book-price">{{ book.price }}</span>
+          <button class="edit-btn" (click)="openEdit(book)">EDIT</button>
+          <button class="del-btn"  (click)="deleteBook(book.id)">REMOVE</button>
+        </div>
+      </div>
+      <div class="thin-divider"></div>
+    } @empty {
+      <p class="empty">No books available.</p>
+    }
+  </div>
+
+  <footer class="footer">
+    {{ books.length }} BOOK{{ books.length !== 1 ? 'S' : '' }} IN COLLECTION
+  </footer>
+
+</div>
+
+<!-- EDIT MODAL -->
+@if (editingBook) {
+  <div class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-title">EDIT BOOK</div>
+      <input class="book-input" [(ngModel)]="editingBook.title"       placeholder="Title">
+      <input class="book-input" [(ngModel)]="editingBook.author"      placeholder="Author">
+      <input class="book-input" [(ngModel)]="editingBook.year"        placeholder="Year">
+      <input class="book-input" [(ngModel)]="editingBook.price"       placeholder="Price">
+      <input class="book-input" [(ngModel)]="editingBook.description" placeholder="Description">
+      <div class="modal-actions">
+        <button class="cancel-btn" (click)="closeEdit()">CANCEL</button>
+        <button class="save-btn"   (click)="saveEdit()">SAVE</button>
+      </div>
+    </div>
+  </div>
+}
+
+<router-outlet />
